@@ -123,19 +123,40 @@ describe('Notification drawer test cases.', () => {
     });
   });
 
-  it.each([
-    [3, '3', false],
-    [12, '12', true],
-    [150, '99+', true],
-  ])('Shows %i unread on the bell badge', async (count, label, wide) => {
+  // count, label, --wide (10–99 circle), --xwide (99+ pill)
+  const badgeSizeCases: [number, string, boolean, boolean][] = [
+    [3, '3', false, false],
+    [10, '10', true, false],
+    [99, '99', true, false],
+    [100, '99+', false, true],
+    [150, '99+', false, true],
+  ];
+
+  it.each(badgeSizeCases)('Shows %i unread on the bell badge', async (count, label, wide, xwide) => {
     await setupMockNotificationCountResponse(count);
     await renderComponent();
 
     const badge = await screen.findByTestId('notification-bell-count');
     expect(badge).toHaveTextContent(label);
     expect(badge.classList.contains('lw-notification-badge--wide')).toBe(wide);
+    expect(badge.classList.contains('lw-notification-badge--xwide')).toBe(xwide);
     expect(screen.getByTestId('notification-bell-icon'))
       .toHaveAttribute('aria-label', `Notifications, ${count} unread`);
+  });
+
+  it.each(badgeSizeCases)('Shows %i unread on the drawer count badge', async (count, label, wide, xwide) => {
+    await setupMockNotificationCountResponse(count);
+    await renderComponent();
+
+    const bellIcon = await screen.findByTestId('notification-bell-icon');
+    await act(async () => {
+      fireEvent.click(bellIcon);
+    });
+
+    const badge = await screen.findByTestId('notification-drawer-count');
+    expect(badge).toHaveTextContent(label);
+    expect(badge.classList.contains('lw-notifications-drawer__count-badge--wide')).toBe(wide);
+    expect(badge.classList.contains('lw-notifications-drawer__count-badge--xwide')).toBe(xwide);
   });
 
   it('Hides the bell badge when nothing is unread', async () => {

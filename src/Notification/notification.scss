@@ -2,6 +2,7 @@
 // Paragon tokens are used where they align with LMS $primary / spacing; literals match LMS fallbacks.
 
 $lw-notification-font-family: var(--pgn-typography-font-family-base); // Google Sans Flex, from the theme
+$lw-notification-font-family-code: var(--lw-typography-font-family-code, 'Google Sans Code', monospace); // Google Sans Code, from the theme
 
 // ---------------------------------------------------------------------------
 // Shell (live) — bell, drawer chrome, mark-all, empty list container
@@ -54,34 +55,50 @@ html.lw-scroll-locked body {
   }
 }
 
+// Bell count (Figma): red circle with a white ring. Number is Google Sans Code 700 12px/18px,
+// no extra tracking (the 14% spec spread "42" apart). Must match the LMS header badge in
+// theme/tutorindigo/.../sass/extra/_header.scss.
 .lw-notification-badge {
   position: absolute;
   top: 0;
   right: 0;
   transform: translate(25%, -25%);
   box-sizing: border-box;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
   border: 2px solid var(--pgn-color-white, #fff);
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  font-variant-numeric: lining-nums tabular-nums;
+  border-radius: 50%;
   // Red unread count (Figma), same as the drawer's count badge.
   background: #DC2626 !important;
   color: var(--pgn-color-white, #fff) !important;
-  line-height: 20px !important;
-  min-width: 20px;
-  min-height: 20px;
-  border-radius: 50%;
+  font-family: $lw-notification-font-family-code !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  line-height: 18px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
   pointer-events: none;
 }
 
+// 10–99: still a circle (Figma), just big enough for two digits.
 .lw-notification-badge--wide {
-  min-width: 23px !important;
-  height: 16px;
-  min-height: 16px !important;
-  border-radius: 54px !important;
-  padding-left: var(--pgn-spacing-spacer-1, 0.25rem);
-  padding-right: var(--pgn-spacing-spacer-1, 0.25rem);
+  width: 24px;
+  height: 24px;
+}
+
+// 99+: three characters do not fit in a circle, so this one is a pill.
+.lw-notification-badge--xwide {
+  width: auto;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  padding: 0 4px;
 }
 
 .lw-notifications-drawer__backdrop {
@@ -193,34 +210,42 @@ html.lw-scroll-locked body {
   color: #1E293B;
 }
 
+// Drawer title count: same look as the bell badge (.lw-notification-badge) — Google Sans Code
+// 700 12px/18px, 20px circle (1 digit), 24px circle (10–99), pill (99+). The bell's 2px ring is
+// a transparent border here (background clipped inside it), so the red disc is the same size
+// without a white edge on the drawer header.
 .lw-notifications-drawer__count-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   width: 20px;
-  min-width: 20px;
   height: 20px;
   margin: 0;
   padding: 0;
-  border-radius: 999px;
+  border: 2px solid transparent;
+  border-radius: 50%;
   background-color: #DC2626;
+  background-clip: padding-box;
   color: #fff;
-  font-family: $lw-notification-font-family;
+  font-family: $lw-notification-font-family-code;
   font-size: 12px;
   font-weight: 700;
   font-style: normal;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
+  line-height: 18px;
   letter-spacing: 0;
-  text-align: center;
-  gap: 0;
-  // Single-digit glyphs (especially 1) sit optically right in a circle; nudge left.
-  padding-right: 1px;
+  white-space: nowrap;
 
   &--wide {
+    width: 24px;
+    height: 24px;
+  }
+
+  &--xwide {
     width: auto;
-    min-width: 23px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 999px;
     padding: 0 4px;
   }
 }
