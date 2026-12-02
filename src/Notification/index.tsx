@@ -237,7 +237,8 @@ const Notifications: React.FC<NotificationsProps> = ({
                 </h2>
                 <span
                   className={classNames('lw-notifications-drawer__count-badge', {
-                    'lw-notifications-drawer__count-badge--wide': unreadCount >= 10,
+                    'lw-notifications-drawer__count-badge--wide': unreadCount >= 10 && unreadCount < 100,
+                    'lw-notifications-drawer__count-badge--xwide': unreadCount >= 100,
                   })}
                   data-testid="notification-drawer-count"
                 >
@@ -294,7 +295,8 @@ const Notifications: React.FC<NotificationsProps> = ({
           {unreadCount > 0 && (
             <span
               className={classNames('lw-notification-badge', {
-                'lw-notification-badge--wide': unreadCount >= 10,
+                'lw-notification-badge--wide': unreadCount >= 10 && unreadCount < 100,
+                'lw-notification-badge--xwide': unreadCount >= 100,
               })}
               aria-hidden="true"
               data-testid="notification-bell-count"
