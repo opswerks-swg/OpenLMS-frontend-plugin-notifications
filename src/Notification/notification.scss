@@ -86,13 +86,6 @@ html.lw-scroll-locked body {
   pointer-events: none;
 }
 
-// The MFE header forces Google Sans Flex on every descendant with
-// `#root header.site-header-desktop *:not(.fa)… { font-family: … !important }` (specificity 1,4,1),
-// which beats the rule above. The doubled id (2,1,0) outranks it without depending on header markup.
-#root#root .lw-notification-badge {
-  font-family: $lw-notification-font-family-code !important;
-}
-
 // 10–99: still a circle (Figma), just big enough for two digits.
 .lw-notification-badge--wide {
   width: 24px;
